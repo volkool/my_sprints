@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мои спринты 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a1a2e;--teal:#00897b;--teal-l:#e0f2f1;--teal-m:#b2dfdb;
+  --coral:#e57373;--gold:#f9a825;--gold-l:#fff8e1;
+  --lav:#9575cd;--lav-l:#ede7f6;
+  --bg:#f7f5f2;--card:#fff;--border:#e0ddd8;--muted:#8a8680;
+  --done:#e8f5e9;--done-b:#a5d6a7;
+  --sh:0 2px 16px rgba(0,0,0,.06);--sh2:0 6px 28px rgba(0,0,0,.10);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+.app{max-width:900px;margin:0 auto;padding:32px 16px 100px}
+
+/* HEADER */
+.hdr{text-align:center;margin-bottom:44px}
+.hdr-k{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:10px}
+.hdr-t{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,48px);font-weight:700;line-height:1.1}
+.hdr-t em{font-style:italic;color:var(--teal)}
+.hdr-s{margin-top:10px;color:var(--muted);font-size:14px;font-weight:300}
+.hdr-line{width:56px;height:3px;background:var(--teal);margin:18px auto 0;border-radius:2px}
+
+/* TOOLBAR */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;align-items:center}
+.toolbar-right{margin-left:auto;display:flex;gap:8px}
+.btn-tool{padding:7px 14px;border-radius:18px;border:1.5px solid var(--border);background:var(--card);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted);transition:all .15s;white-space:nowrap}
+.btn-tool:hover{border-color:var(--teal);color:var(--teal)}
+.btn-tool.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn-tool.teal:hover{opacity:.88}
+.btn-tool.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn-tool.coral{background:var(--coral);border-color:var(--coral);color:#fff}
+
+/* TABS */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px;align-items:center}
+.tab{padding:7px 15px;border-radius:18px;border:1.5px solid var(--border);background:var(--card);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;color:var(--muted);transition:all .15s;white-space:nowrap}
+.tab:hover{border-color:var(--teal);color:var(--teal)}
+.tab.active{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.tab.retro-ok{border-color:var(--done-b)}
+.tab-add{padding:7px 15px;border-radius:18px;border:1.5px dashed var(--teal);background:transparent;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;color:var(--teal);transition:all .15s}
+.tab-add:hover{background:var(--teal-l)}
+
+/* CARD */
+.card{background:var(--card);border-radius:16px;border:1px solid var(--border);box-shadow:var(--sh);padding:24px 28px;margin-bottom:20px;transition:box-shadow .2s}
+.card:hover{box-shadow:var(--sh2)}
+
+/* SPRINT HEADER */
+.sp-hdr{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:20px}
+.sp-badge{width:48px;height:48px;border-radius:12px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:20px;font-weight:700;flex-shrink:0}
+.sp-info{flex:1;min-width:180px}
+.sp-title-inp{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;border:none;background:transparent;color:var(--ink);width:100%;outline:none}
+.sp-title-inp::placeholder{color:var(--muted)}
+.sp-dates{display:flex;gap:7px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.date-inp{font-family:'DM Sans',sans-serif;font-size:12px;border:1px solid var(--border);border-radius:7px;padding:5px 9px;color:var(--ink);background:var(--bg);outline:none;cursor:pointer}
+.date-inp:focus{border-color:var(--teal)}
+
+/* LABEL */
+.lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:5px}
+
+/* TEXTAREA */
+.ta{width:100%;font-family:'DM Sans',sans-serif;font-size:13px;border:1.5px solid var(--border);border-radius:9px;padding:9px 13px;outline:none;background:var(--bg);color:var(--ink);transition:border-color .15s;resize:none}
+.ta:focus{border-color:var(--teal);background:#fff}
+
+/* PROGRESS */
+.prog-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.prog-track{width:90px;height:5px;background:var(--border);border-radius:3px;overflow:hidden;display:inline-block}
+.prog-fill{height:100%;background:var(--teal);border-radius:3px;transition:width .3s}
+.prog-txt{font-size:11px;color:var(--muted);font-weight:500;margin-left:7px}
+
+/* TASK */
+.task{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:9px;margin-bottom:5px;border:1.5px solid var(--border);background:#fafafa;transition:all .15s}
+.task.done-task{background:var(--done);border-color:var(--done-b)}
+.task:hover{border-color:var(--teal-m)}
+.chk{width:19px;height:19px;border-radius:5px;border:2px solid var(--border);background:#fff;cursor:pointer;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .15s;font-size:11px;font-weight:700;color:#fff}
+.chk.checked{background:var(--teal);border-color:var(--teal)}
+.chk:hover{border-color:var(--teal)}
+.task-body{flex:1;min-width:0}
+.task-inp{width:100%;font-family:'DM Sans',sans-serif;font-size:13px;border:none;background:transparent;color:var(--ink);outline:none;resize:none;line-height:1.5}
+.task-inp.through{text-decoration:line-through;color:var(--muted)}
+.task-inp::placeholder{color:#ccc}
+.goal-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.chip{font-size:10px;padding:2px 7px;border-radius:8px;border:1.5px solid var(--border);background:#fff;cursor:pointer;color:var(--muted);transition:all .1s;white-space:nowrap}
+.chip.sel{background:var(--lav-l);border-color:var(--lav);color:var(--lav);font-weight:600}
+.chip:hover{border-color:var(--lav)}
+.del-btn{background:none;border:none;cursor:pointer;color:#ddd;font-size:13px;padding:2px;border-radius:4px;flex-shrink:0;transition:color .15s;line-height:1}
+.del-btn:hover{color:var(--coral)}
+.sp-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.btn-sm{padding:6px 14px;border-radius:7px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;cursor:pointer;border:1.5px solid;transition:all .15s}
+.btn-teal{background:transparent;border-color:var(--teal);color:var(--teal)}
+.btn-teal:hover{background:var(--teal);color:#fff}
+.btn-coral{background:transparent;border-color:var(--coral);color:var(--coral)}
+.btn-coral:hover{background:var(--coral);color:#fff}
+
+/* DIVIDER */
+hr.div{border:none;border-top:1.5px solid var(--border);margin:22px 0}
+
+/* RETRO */
+.retro-card{background:linear-gradient(135deg,#fff8f0,#f0f7ff);border:1.5px solid #ffd180;border-radius:14px;padding:22px 26px;margin-top:6px}
+.retro-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.retro-sub{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:400;color:var(--muted);font-style:normal}
+.retro-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:540px){.retro-grid{grid-template-columns:1fr}}
+.retro-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:5px}
+.retro-ta{width:100%;font-family:'DM Sans',sans-serif;font-size:12px;border:1.5px solid #ffd180;border-radius:8px;padding:9px 12px;outline:none;background:rgba(255,255,255,.8);color:var(--ink);resize:none;line-height:1.6;transition:border-color .15s;min-height:76px}
+.retro-ta:focus{border-color:var(--gold);background:#fff}
+.mood-row{display:flex;gap:6px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.mood-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.mood-btn{font-size:20px;border:none;background:none;cursor:pointer;padding:3px 5px;border-radius:7px;transition:all .12s;opacity:.45}
+.mood-btn:hover{opacity:1;transform:scale(1.2)}
+.mood-btn.sel-mood{opacity:1;background:var(--gold-l);transform:scale(1.15)}
+.mood-txt{font-size:11px;color:var(--gold);font-weight:600}
+.retro-footer{display:flex;justify-content:flex-end;margin-top:12px}
+.retro-done-btn{padding:8px 18px;border-radius:8px;border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.retro-done-btn:hover{opacity:.88;transform:translateY(-1px)}
+.retro-closed{background:var(--gold-l);border:1.5px solid #ffd180;border-radius:11px;padding:11px 15px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin-top:6px}
+.retro-closed:hover{background:#fff3cd}
+.retro-closed-lbl{font-size:12px;font-weight:600;color:var(--gold)}
+.retro-closed-hint{font-size:11px;color:var(--muted)}
+
+/* OVERVIEW */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.stat{padding:18px;border-radius:12px;background:var(--card);border:1px solid var(--border);text-align:center}
+.stat-n{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:var(--teal)}
+.stat-l{font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:1px;text-transform:uppercase}
+.goal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.goal-card{padding:14px;border-radius:11px;border:1.5px solid var(--border);background:var(--card)}
+.goal-emo{font-size:22px}
+.goal-name{font-size:12px;font-weight:500;margin:3px 0 2px}
+.goal-cnt{font-size:11px;color:var(--muted)}
+.goal-bar{margin-top:5px;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.goal-bar-f{height:100%;background:var(--teal);border-radius:2px;transition:width .3s}
+
+/* SAVE TOAST */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--teal);color:#fff;font-size:12px;font-weight:600;padding:8px 16px;border-radius:18px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:999}
+.toast.show{opacity:1}
+
+/* IMPORT hidden */
+#file-inp{display:none}
+
+/* SYNC BANNER */
+.sync-banner{background:var(--gold-l);border:1.5px solid #ffd180;border-radius:12px;padding:14px 18px;margin-bottom:22px;display:flex;gap:12px;align-items:flex-start}
+.sync-banner-ico{font-size:22px;flex-shrink:0}
+.sync-banner-txt{font-size:13px;line-height:1.6}
+.sync-banner-txt strong{font-weight:600}
+.sync-banner-close{margin-left:auto;background:none;border:none;cursor:pointer;color:var(--muted);font-size:16px;flex-shrink:0}
+
+@media(max-width:480px){
+  .card{padding:16px 16px}
+  .retro-card{padding:16px 16px}
+  .toolbar-right{margin-left:0}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .stat:last-child{grid-column:span 2}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <div class="hdr">
+    <div class="hdr-k">Agile-планирование · 2026</div>
+    <h1 class="hdr-t">Мои <em>спринты</em></h1>
+    <p class="hdr-s">Планируй · Выполняй · Делай ретро в пятницу</p>
+    <div class="hdr-line"></div>
+  </div>
+
+  <div class="sync-banner" id="sync-banner">
+    <span class="sync-banner-ico">☁️</span>
+    <div class="sync-banner-txt">
+      <strong>Как синхронизировать между устройствами:</strong><br>
+      Нажми <strong>«Экспорт»</strong> — сохрани файл в Google Drive / iCloud.<br>
+      На другом устройстве открой этот сайт и нажми <strong>«Импорт»</strong> — выбери тот же файл.
+    </div>
+    <button class="sync-banner-close" onclick="closeBanner()">✕</button>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-right">
+      <button class="btn-tool gold" onclick="exportData()">⬇ Экспорт</button>
+      <button class="btn-tool teal" onclick="document.getElementById('file-inp').click()">⬆ Импорт</button>
+      <input type="file" id="file-inp" accept=".json" onchange="importData(event)">
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ─────────────────────────────────────────────────────────────────────
+const GOALS = [
+  {id:1,e:'⚡',s:'Энергия и здоровье'},
+  {id:2,e:'🚀',s:'Онлайн-проект'},
+  {id:3,e:'📋',s:'Планирование'},
+  {id:4,e:'🔍',s:'Фильтрация'},
+  {id:5,e:'💜',s:'Слышать себя'},
+  {id:6,e:'✍️',s:'Коммуникация'},
+  {id:7,e:'🤖',s:'Инновации/AI'},
+  {id:8,e:'🗣️',s:'Языки'},
+  {id:9,e:'🎓',s:'Запуск курса'},
+  {id:10,e:'⚖️',s:'Вес 68 кг'},
+];
+const MOODS = ['😔','😐','🙂','😄','🔥'];
+const MOOD_LBL = ['Тяжело','Нормально','Хорошо','Отлично','Огонь!'];
+const STORAGE_KEY = 'sprint_planner_v2';
+
+function emptyTask(){return{text:'',goals:[],done:false}}
+function emptySprint(num){
+  return{
+    id:'sp_'+num+'_'+Date.now(),
+    num,title:'Спринт '+num,
+    dateFrom:'',dateTo:'',focus:'',
+    tasks:Array(7).fill(null).map(emptyTask),
+    retro:{plus:'',minus:'',change:'',next:''},
+    retroDone:false,mood:null
+  };
+}
+
+let state = {sprints:[], activeTab:'overview', bannerClosed:false};
+
+function load(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) state = JSON.parse(raw);
+    if(!state.sprints || !state.sprints.length){
+      state.sprints = [emptySprint(1)];
+      state.activeTab = state.sprints[0].id;
+    }
+  } catch(e){
+    state.sprints = [emptySprint(1)];
+    state.activeTab = state.sprints[0].id;
+  }
+}
+
+function save(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  showToast('Сохранено ✓');
+}
+
+// ── TOAST ────────────────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 1600);
+}
+
+// ── EXPORT / IMPORT ──────────────────────────────────────────────────────────
+function exportData(){
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  const d = new Date();
+  a.download = `sprints_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+  a.click();
+  showToast('Файл сохранён ✓');
+}
+
+function importData(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try{
+      const data = JSON.parse(ev.target.result);
+      if(data.sprints){
+        state = data;
+        save();
+        render();
+        showToast('Данные загружены ✓');
+      } else {
+        alert('Файл не распознан. Убедись, что это экспорт из этого планировщика.');
+      }
+    } catch{
+      alert('Ошибка чтения файла.');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+// ── BANNER ────────────────────────────────────────────────────────────────────
+function closeBanner(){
+  state.bannerClosed = true;
+  save();
+  document.getElementById('sync-banner').style.display = 'none';
+}
+
+// ── HELPERS ──────────────────────────────────────────────────────────────────
+function doneCount(sp){ return sp.tasks.filter(t=>t.done&&t.text).length; }
+function totalCount(sp){ return sp.tasks.filter(t=>t.text).length; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+function render(){
+  if(state.bannerClosed) document.getElementById('sync-banner').style.display='none';
+
+  renderTabs();
+  if(state.activeTab === 'overview') renderOverview();
+  else {
+    const sp = state.sprints.find(s=>s.id===state.activeTab);
+    if(sp) renderSprint(sp);
+    else { state.activeTab='overview'; renderOverview(); }
+  }
+}
+
+function renderTabs(){
+  const el = document.getElementById('tabs');
+  let html = `<button class="tab${state.activeTab==='overview'?' active':''}" onclick="switchTab('overview')">📊 Обзор</button>`;
+  state.sprints.forEach(sp=>{
+    const dc=doneCount(sp), tc=totalCount(sp);
+    const pct = tc>0 ? ` (${dc}/${tc})` : '';
+    const cls = [
+      'tab',
+      state.activeTab===sp.id ? 'active' : '',
+      sp.retroDone ? 'retro-ok' : ''
+    ].filter(Boolean).join(' ');
+    html += `<button class="${cls}" onclick="switchTab('${esc(sp.id)}')">${sp.retroDone?'✅ ':''}${esc(sp.title)}${pct}</button>`;
+  });
+  html += `<button class="tab-add" onclick="addSprint()">+ Спринт</button>`;
+  el.innerHTML = html;
+}
+
+function switchTab(id){
+  state.activeTab = id;
+  save();
+  render();
+}
+
+// ── OVERVIEW ─────────────────────────────────────────────────────────────────
+function renderOverview(){
+  const totalT = state.sprints.reduce((a,s)=>a+totalCount(s),0);
+  const doneT  = state.sprints.reduce((a,s)=>a+doneCount(s),0);
+  const retros = state.sprints.filter(s=>s.retroDone).length;
+  const pct = totalT>0 ? Math.round(doneT/totalT*100) : 0;
+
+  const goalRows = GOALS.map(g=>{
+    const cnt  = state.sprints.reduce((a,s)=>a+s.tasks.filter(t=>t.goals.includes(g.id)&&t.text).length,0);
+    const done = state.sprints.reduce((a,s)=>a+s.tasks.filter(t=>t.goals.includes(g.id)&&t.done&&t.text).length,0);
+    const w = cnt>0 ? Math.round(done/cnt*100) : 0;
+    const noCnt = cnt===0 ? `<span style="color:var(--coral)">Нет задач</span>` : `${done}/${cnt} выполнено`;
+    return `<div class="goal-card">
+      <div class="goal-emo">${g.e}</div>
+      <div class="goal-name">Ц${g.id} · ${esc(g.s)}</div>
+      <div class="goal-cnt">${noCnt}</div>
+      ${cnt>0?`<div class="goal-bar"><div class="goal-bar-f" style="width:${w}%"></div></div>`:''}
+    </div>`;
+  }).join('');
+
+  document.getElementById('content').innerHTML = `
+    <div class="stats-row">
+      <div class="stat"><div class="stat-n">${state.sprints.length}</div><div class="stat-l">Спринтов</div></div>
+      <div class="stat"><div class="stat-n">${pct}%</div><div class="stat-l">Выполнено</div></div>
+      <div class="stat"><div class="stat-n">${retros}</div><div class="stat-l">Ретро готово</div></div>
+    </div>
+    <div class="card">
+      <div class="lbl" style="margin-bottom:14px">Покрытие по целям</div>
+      <div class="goal-grid">${goalRows}</div>
+    </div>`;
+}
+
+// ── SPRINT ────────────────────────────────────────────────────────────────────
+function renderSprint(sp){
+  const dc=doneCount(sp), tc=totalCount(sp);
+  const pct = tc>0?Math.round(dc/tc*100):0;
+
+  const tasks = sp.tasks.map((t,i)=>{
+    const chips = GOALS.map(g=>`<button class="chip${t.goals.includes(g.id)?' sel':''}" onclick="toggleGoal('${sp.id}',${i},${g.id})">${g.e} Ц${g.id}</button>`).join('');
+    return `<div class="task${t.done?' done-task':''}" id="task-${sp.id}-${i}">
+      <div class="chk${t.done?' checked':''}" onclick="toggleDone('${sp.id}',${i})">${t.done?'✓':''}</div>
+      <div class="task-body">
+        <textarea class="task-inp${t.done?' through':''}" rows="1"
+          placeholder="Задача ${i+1}..."
+          oninput="taskInput(this,'${sp.id}',${i})"
+          onfocus="autoHeight(this)">${esc(t.text)}</textarea>
+        <div class="goal-chips">${chips}</div>
+      </div>
+      <button class="del-btn" onclick="deleteTask('${sp.id}',${i})" title="Удалить">✕</button>
+    </div>`;
+  }).join('');
+
+  let retroHTML;
+  if(sp.retroDone){
+    retroHTML = `<div class="retro-closed" onclick="openRetro('${sp.id}')">
+      <span class="retro-closed-lbl">✅ Ретроспектива завершена</span>
+      <span class="retro-closed-hint">Нажми, чтобы редактировать →</span>
+    </div>`;
+  } else {
+    const moodBtns = MOODS.map((m,i)=>`<button class="mood-btn${sp.mood===i?' sel-mood':''}" onclick="setMood('${sp.id}',${i})" title="${MOOD_LBL[i]}">${m}</button>`).join('');
+    const moodTxt = sp.mood!==null ? `<span class="mood-txt">${MOOD_LBL[sp.mood]}</span>` : '';
+    retroHTML = `<div class="retro-card">
+      <div class="retro-title">🪞 Ретроспектива <span class="retro-sub">· пятница, 15 минут</span></div>
+      <div class="retro-grid">
+        <div>
+          <div class="retro-lbl" style="color:var(--teal)">✅ Что получилось?</div>
+          <textarea class="retro-ta" rows="3" placeholder="Даже маленькие победы считаются..."
+            oninput="retroInput('${sp.id}','plus',this)">${esc(sp.retro.plus)}</textarea>
+        </div>
+        <div>
+          <div class="retro-lbl" style="color:var(--coral)">🔄 Что не получилось?</div>
+          <textarea class="retro-ta" rows="3" placeholder="Без самокритики — только факты..."
+            oninput="retroInput('${sp.id}','minus',this)">${esc(sp.retro.minus)}</textarea>
+        </div>
+        <div>
+          <div class="retro-lbl" style="color:var(--lav)">💡 Что сделать иначе?</div>
+          <textarea class="retro-ta" rows="3" placeholder="Одно конкретное изменение..."
+            oninput="retroInput('${sp.id}','change',this)">${esc(sp.retro.change)}</textarea>
+        </div>
+        <div>
+          <div class="retro-lbl" style="color:var(--gold)">🎯 3 задачи в след. спринт</div>
+          <textarea class="retro-ta" rows="3" placeholder="Самые важные шаги вперёд..."
+            oninput="retroInput('${sp.id}','next',this)">${esc(sp.retro.next)}</textarea>
+        </div>
+      </div>
+      <div class="mood-row">
+        <span class="mood-lbl">Настроение:</span>
+        ${moodBtns}${moodTxt}
+      </div>
+      <div class="retro-footer">
+        <button class="retro-done-btn" style="background:var(--gold);color:#fff" onclick="doneRetro('${sp.id}')">Завершить ретро ✓</button>
+      </div>
+    </div>`;
+  }
+
+  document.getElementById('content').innerHTML = `
+    <div class="card">
+      <div class="sp-hdr">
+        <div class="sp-badge">${sp.num}</div>
+        <div class="sp-info">
+          <input class="sp-title-inp" value="${esc(sp.title)}" placeholder="Название спринта"
+            oninput="updateField('${sp.id}','title',this.value)">
+          <div class="sp-dates">
+            <span style="font-size:11px;color:var(--muted)">с</span>
+            <input class="date-inp" type="date" value="${esc(sp.dateFrom)}"
+              onchange="updateField('${sp.id}','dateFrom',this.value)">
+            <span style="font-size:11px;color:var(--muted)">—</span>
+            <input class="date-inp" type="date" value="${esc(sp.dateTo)}"
+              onchange="updateField('${sp.id}','dateTo',this.value)">
+          </div>
+        </div>
+      </div>
+      <div style="margin-bottom:18px">
+        <div class="lbl">Фокус спринта</div>
+        <textarea class="ta" rows="2" placeholder="Главная тема или намерение на этот спринт..."
+          oninput="updateField('${sp.id}','focus',this.value)">${esc(sp.focus)}</textarea>
+      </div>
+      <div class="prog-row">
+        <div class="lbl" style="margin:0">Задачи</div>
+        <div style="display:flex;align-items:center">
+          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+          <span class="prog-txt">${dc}/${tc}</span>
+        </div>
+      </div>
+      ${tasks}
+      <div class="sp-actions">
+        <button class="btn-sm btn-teal" onclick="addTask('${sp.id}')">+ Задача</button>
+        <button class="btn-sm btn-coral" onclick="deleteSprint('${sp.id}')">Удалить спринт</button>
+      </div>
+    </div>
+    ${retroHTML}`;
+
+  // Fix textarea heights after render
+  document.querySelectorAll('.task-inp,.ta,.retro-ta').forEach(el=>{
+    el.style.height='auto';
+    el.style.height=el.scrollHeight+'px';
+  });
+}
+
+// ── ACTIONS ───────────────────────────────────────────────────────────────────
+function addSprint(){
+  const num = state.sprints.length+1;
+  const sp = emptySprint(num);
+  state.sprints.push(sp);
+  state.activeTab = sp.id;
+  save(); render();
+}
+
+function deleteSprint(id){
+  if(!confirm('Удалить этот спринт?')) return;
+  state.sprints = state.sprints.filter(s=>s.id!==id);
+  state.activeTab = state.sprints.length>0 ? state.sprints[state.sprints.length-1].id : 'overview';
+  save(); render();
+}
+
+function updateField(id, field, val){
+  const sp = state.sprints.find(s=>s.id===id);
+  if(sp){ sp[field]=val; save(); if(field==='title') renderTabs(); }
+}
+
+function toggleDone(spId, idx){
+  const sp = state.sprints.find(s=>s.id===spId);
+  if(sp){ sp.tasks[idx].done = !sp.tasks[idx].done; save(); render(); }
+}
+
+function taskInput(el, spId, idx){
+  autoHeight(el);
+  const sp = state.sprints.find(s=>s.id===spId);
+  if(sp){ sp.tasks[idx].text = el.value; save(); renderTabs(); }
+}
+
+function toggleGoal(spId, idx, goalId){
+  const sp = state.sprints.find(s=>s.id===spId);
+  if(!sp) return;
+  const t = sp.tasks[idx];
+  const i = t.goals.indexOf(goalId);
+  if(i>=0) t.goals.splice(i,1); else t.goals.push(goalId);
+  save(); render();
+}
+
+function addTask(spId){
+  const sp = state.sprints.find(s=>s.id===spId);
+  if(sp){ sp.tasks.push(emptyTask()); save(); render(); }
+}
+
+function deleteTask(spId, idx){
+  const sp = state.sprints.find(s=>s.id===spId);
+  if(sp){ sp.tasks.splice(idx,1); save(); render(); }
+}
+
+function retroInput(spId, field, el){
+  autoHeight(el);
+  const sp = state.sprints.find(s=>s.id===spId);
+  if(sp){ sp.retro[field]=el.value; save(); }
+}
+
+function setMood(spId, val){
+  const sp = state.sprints.find(s=>s.id===spId);
+  if(sp){ sp.mood=val; save(); render(); }
+}
+
+function doneRetro(spId){
+  const sp = state.sprints.find(s=>s.id===spId);
+  if(sp){ sp.retroDone=true; save(); render(); }
+}
+
+function openRetro(spId){
+  const sp = state.sprints.find(s=>s.id===spId);
+  if(sp){ sp.retroDone=false; save(); render(); }
+}
+
+function autoHeight(el){
+  el.style.height='auto';
+  el.style.height=el.scrollHeight+'px';
+}
+
+// ── INIT ───────────────────────────────────────────────────────────────────────
+load();
+render();
+</script>
+</body>
+</html>
